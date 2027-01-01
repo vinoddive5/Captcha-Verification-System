@@ -18,7 +18,7 @@ A simple CAPTCHA verification web application built with **ASP.NET MVC** and **C
 
 ## 🎥 Demo Video
 
-PASTE_VIDEO_LINK_HERE
+[PASTE_VIDEO_LINK_HERE](https://github.com/vinoddive5/Captcha-Verification-System/blob/main/screenshots%20and%20video/CaptchaVerifyProject.mp4)
 
 ## ✨ Features
 
