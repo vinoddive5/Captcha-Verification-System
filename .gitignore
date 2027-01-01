@@ -424,3 +424,14 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+# Bootstrap files
+bootstrap/
+bootstrap-*/
+bootstrap.min.css
+bootstrap.min.js
+bootstrap.bundle.min.js
+
+# Bootstrap files
+**/bootstrap*.css
+**/bootstrap*.js
+**/bootstrap*.map

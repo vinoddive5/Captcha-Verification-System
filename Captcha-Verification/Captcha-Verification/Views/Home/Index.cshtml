@@ -1,0 +1,128 @@
+﻿
+@using CaptchaMvc.HtmlHelpers
+@using CaptchaMvc
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>CaptchaVerify</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        input[name="CaptchaInputText"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        input[name="CaptchaInputText"]::placeholder {
+                color: #999;
+        }
+
+        .about-section {
+            background-color: var(--bs-gray-300);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container-fluid d-flex justify-content-between align-items-center bg-dark p-3">
+
+            <h2 class="text-white mb-0 ms-3">CaptchaVerify</h2>
+
+            <nav class="d-flex align-items-center gap-3 me-3">
+                @Html.ActionLink("Home", "Index", null, new { @class = "text-white text-decoration-none" })
+                <a href="#About" class="text-white text-decoration-none">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="bg-light py-5">
+
+        <div class="container">
+            <div class="row justify-content-center">
+
+                <div class="col-md-6 col-lg-5">
+
+                    <div class="card shadow p-4">
+
+                        @using (Html.BeginForm())
+                        {
+                            <h2 class="text-center mb-2">Security Verification</h2>
+
+                            <p class="text-center text-muted mb-4">
+                                Please complete the CAPTCHA below to verify that you are human.
+                            </p>
+
+                            <div class="text-center mb-3">
+                                @Html.Captcha(5)
+                            </div>
+
+                            <div class="d-grid d-flex gap-2">
+                                <button type="submit" class="btn btn-primary w-50" onclick="location.reload()">
+                                    <i class="bi bi-arrow-clockwise"></i>Refresh
+                                </button>
+                                <button type="submit" class="btn btn-primary w-50">
+                                    <i class="bi bi-shield-check"></i> Verify CAPTCHA
+                                </button>
+                            </div>
+
+                            <p class="text-danger small mb-2 mt-2 text-nowrap">@ViewBag.Message</p>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- About-->
+    <section id="About" class=" py-4 text-center">
+        <div class="container">
+            <h4>About CaptchaVerify</h4>
+            <p class="text-muted mb-0">
+                CaptchaVerify helps protect websites from spam and automated bots
+                by verifying that users are human.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p class="bg-dark p-2 text-white text-center mb-0">
+            &copy; @DateTime.Now.Year CaptchaVerify. All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <script>
+                    var captchaInput = document.getElementById("CaptchaInputText");
+
+                    if (captchaInput) {
+                        captchaInput.placeholder = "Enter the text shown above";
+                    }
+    </script>
+</html>

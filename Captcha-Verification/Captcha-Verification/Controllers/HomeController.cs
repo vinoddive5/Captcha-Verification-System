@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using CaptchaMvc.HtmlHelpers;
+
+namespace Captcha_Verification.Controllers
+{
+    public class HomeController : Controller
+    {
+        // GET: Home
+        public ActionResult Index()
+        {
+            return View();
+        }
+        
+        [HttpPost]
+        public ActionResult Index(string empty)
+        {
+            if(this.IsCaptchaValid("Captcha is not valid"))
+            {
+                return RedirectToAction("Success");
+            }
+
+            ViewBag.Message = "Error: Captcha is not valid.";
+            return View();
+        }
+
+        public ActionResult Success()
+        {
+            return View();
+        }
+    }
+}
